@@ -1,0 +1,5 @@
+{
+  "name": "Naver Insight",
+  "description": "A comprehensive market research tool based on Naver data, providing keyword trends, shopping insights, and competitor analysis.",
+  "requestFramePermissions": []
+}
