@@ -6,7 +6,13 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { MarketReport, MarketData } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
+const apiKey = process.env.GEMINI_API_KEY;
+
+if (!apiKey) {
+  console.error("GEMINI_API_KEY is missing. Please set it in your environment variables and redeploy.");
+}
+
+const ai = new GoogleGenAI({ apiKey: apiKey || "" });
 
 export async function fetchMarketData(keyword: string): Promise<MarketData> {
   const model = "gemini-3-flash-preview";
