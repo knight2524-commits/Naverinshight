@@ -20,22 +20,16 @@ import {
   TrendingUp
 } from "lucide-react";
 import { generateMarketReport } from "../services/geminiService";
-import { MarketReport } from "../types";
-import { MOCK_KEYWORD_DATA, MOCK_SHOPPING_TRENDS, MOCK_SENTIMENT } from "../mockData";
+import { MarketReport, MarketData } from "../types";
 
-export default function MarketReportView({ keyword }: { keyword: string }) {
+export default function MarketReportView({ keyword, marketData }: { keyword: string; marketData: MarketData }) {
   const [report, setReport] = useState<MarketReport | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleGenerate = async () => {
     setIsLoading(true);
     try {
-      const context = {
-        keywordData: MOCK_KEYWORD_DATA[keyword] || MOCK_KEYWORD_DATA["캠핑용품"],
-        shoppingTrends: MOCK_SHOPPING_TRENDS,
-        sentiment: MOCK_SENTIMENT
-      };
-      const result = await generateMarketReport(keyword, context);
+      const result = await generateMarketReport(keyword, marketData);
       setReport(result);
     } catch (error) {
       console.error("Report generation failed:", error);

@@ -7,10 +7,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Search, TrendingUp, Monitor, Smartphone } from "lucide-react";
-import { MOCK_KEYWORD_DATA } from "../mockData";
+import { KeywordData } from "../types";
 
-export default function KeywordExplorer({ keyword }: { keyword: string }) {
-  const data = MOCK_KEYWORD_DATA[keyword] || MOCK_KEYWORD_DATA["캠핑용품"];
+export default function KeywordExplorer({ data }: { data: KeywordData }) {
 
   return (
     <div className="space-y-6">

@@ -4,9 +4,124 @@
  */
 
 import { GoogleGenAI, Type } from "@google/genai";
-import { MarketReport } from "../types";
+import { MarketReport, MarketData } from "../types";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
+
+export async function fetchMarketData(keyword: string): Promise<MarketData> {
+  const model = "gemini-3-flash-preview";
+  
+  const prompt = `
+    Generate realistic market research data for the keyword: "${keyword}" in South Korea.
+    The data should be formatted for a dashboard.
+    
+    1. Keyword Data: Monthly search volume (PC/Mobile), competition level (High/Medium/Low), and 12-month seasonality trends.
+    2. Shopping Trends: Category name, top 4 representative products (name, price in KRW, review count, purchase count), and price distribution.
+    3. Sentiment: Sentiment percentages (Positive/Neutral/Negative), top 5 keywords, and 2 sample blog/cafe post snippets.
+    
+    Return the data in the specified JSON format.
+  `;
+
+  const response = await ai.models.generateContent({
+    model,
+    contents: prompt,
+    config: {
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          keywordData: {
+            type: Type.OBJECT,
+            properties: {
+              keyword: { type: Type.STRING },
+              monthlySearchVolume: {
+                type: Type.OBJECT,
+                properties: {
+                  pc: { type: Type.NUMBER },
+                  mobile: { type: Type.NUMBER },
+                  total: { type: Type.NUMBER },
+                },
+                required: ["pc", "mobile", "total"],
+              },
+              competition: { type: Type.STRING },
+              seasonality: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    month: { type: Type.STRING },
+                    volume: { type: Type.NUMBER },
+                  },
+                  required: ["month", "volume"],
+                },
+              },
+              relatedKeywords: { type: Type.ARRAY, items: { type: Type.STRING } },
+            },
+            required: ["keyword", "monthlySearchVolume", "competition", "seasonality", "relatedKeywords"],
+          },
+          shoppingTrends: {
+            type: Type.OBJECT,
+            properties: {
+              category: { type: Type.STRING },
+              topProducts: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    name: { type: Type.STRING },
+                    price: { type: Type.NUMBER },
+                    reviewCount: { type: Type.NUMBER },
+                    purchaseCount: { type: Type.NUMBER },
+                  },
+                  required: ["name", "price", "reviewCount", "purchaseCount"],
+                },
+              },
+              priceDistribution: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    range: { type: Type.STRING },
+                    count: { type: Type.NUMBER },
+                  },
+                  required: ["range", "count"],
+                },
+              },
+            },
+            required: ["category", "topProducts", "priceDistribution"],
+          },
+          sentiment: {
+            type: Type.OBJECT,
+            properties: {
+              platform: { type: Type.STRING },
+              positive: { type: Type.NUMBER },
+              neutral: { type: Type.NUMBER },
+              negative: { type: Type.NUMBER },
+              topKeywords: { type: Type.ARRAY, items: { type: Type.STRING } },
+              recentPosts: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    title: { type: Type.STRING },
+                    snippet: { type: Type.STRING },
+                    date: { type: Type.STRING },
+                    url: { type: Type.STRING },
+                  },
+                  required: ["title", "snippet", "date", "url"],
+                },
+              },
+            },
+            required: ["platform", "positive", "neutral", "negative", "topKeywords", "recentPosts"],
+          },
+        },
+        required: ["keywordData", "shoppingTrends", "sentiment"],
+      },
+    },
+  });
+
+  return JSON.parse(response.text || "{}");
+}
 
 export async function generateMarketReport(keyword: string, contextData: any): Promise<MarketReport> {
   const model = "gemini-3-flash-preview";

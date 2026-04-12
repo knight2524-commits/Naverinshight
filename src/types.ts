@@ -10,7 +10,7 @@ export interface KeywordData {
     mobile: number;
     total: number;
   };
-  competition: 'High' | 'Medium' | 'Low';
+  competition: string;
   seasonality: {
     month: string;
     volume: number;
@@ -33,7 +33,7 @@ export interface ShoppingTrend {
 }
 
 export interface SentimentData {
-  platform: 'Blog' | 'Cafe' | 'KnowledgeiN';
+  platform: string;
   positive: number;
   neutral: number;
   negative: number;
@@ -44,6 +44,12 @@ export interface SentimentData {
     date: string;
     url: string;
   }[];
+}
+
+export interface MarketData {
+  keywordData: KeywordData;
+  shoppingTrends: ShoppingTrend;
+  sentiment: SentimentData;
 }
 
 export interface MarketReport {

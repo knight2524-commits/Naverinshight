@@ -13,12 +13,11 @@ import {
   ResponsiveContainer, 
   Tooltip 
 } from "recharts";
-import { MOCK_SENTIMENT } from "../mockData";
+import { SentimentData } from "../types";
 
 const SENTIMENT_COLORS = ['#03C75A', '#9CA3AF', '#EF4444'];
 
-export default function SentimentAnalysis({ keyword }: { keyword: string }) {
-  const data = MOCK_SENTIMENT;
+export default function SentimentAnalysis({ data }: { data: SentimentData }) {
   const chartData = [
     { name: '긍정', value: data.positive },
     { name: '중립', value: data.neutral },

@@ -21,17 +21,15 @@ import {
   AreaChart,
   Area
 } from "recharts";
-import { MOCK_KEYWORD_DATA, MOCK_SENTIMENT } from "../mockData";
+import { KeywordData, SentimentData } from "../types";
 import { cn } from "@/lib/utils";
 
-export default function Dashboard({ keyword }: { keyword: string }) {
-  const data = MOCK_KEYWORD_DATA[keyword] || MOCK_KEYWORD_DATA["캠핑용품"];
-  
+export default function Dashboard({ data, sentiment }: { data: KeywordData; sentiment: SentimentData }) {
   const stats = [
     { label: "총 검색량", value: data.monthlySearchVolume.total.toLocaleString(), change: "+12.5%", trend: "up", icon: TrendingUp },
     { label: "경쟁 강도", value: data.competition, change: "높음", trend: "neutral", icon: Users },
     { label: "쇼핑 클릭", value: "45,200", change: "+8.2%", trend: "up", icon: ShoppingBag },
-    { label: "긍정 여론", value: `${MOCK_SENTIMENT.positive}%`, change: "+5.4%", trend: "up", icon: MessageSquare },
+    { label: "긍정 여론", value: `${sentiment.positive}%`, change: "+5.4%", trend: "up", icon: MessageSquare },
   ];
 
   return (

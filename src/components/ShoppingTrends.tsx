@@ -18,12 +18,11 @@ import {
   PieChart,
   Pie
 } from "recharts";
-import { MOCK_SHOPPING_TRENDS } from "../mockData";
+import { ShoppingTrend } from "../types";
 
 const COLORS = ['#03C75A', '#02b350', '#029e46', '#018a3d'];
 
-export default function ShoppingTrends({ keyword }: { keyword: string }) {
-  const data = MOCK_SHOPPING_TRENDS;
+export default function ShoppingTrends({ data }: { data: ShoppingTrend }) {
 
   return (
     <div className="space-y-8">
