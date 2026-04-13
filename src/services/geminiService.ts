@@ -16,15 +16,16 @@ const ai = new GoogleGenAI({ apiKey: apiKey || "" });
 
 export async function fetchMarketData(keyword: string): Promise<MarketData> {
   const model = "gemini-3-flash-preview";
-  const currentYear = new Date().getFullYear();
+  const now = new Date();
+  const currentDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   
   const prompt = `
-    Generate realistic market research data for the keyword: "${keyword}" in South Korea for the year ${currentYear}.
-    The data should be formatted for a dashboard.
+    Generate realistic market research data for the keyword: "${keyword}" in South Korea as of ${currentDate}.
+    CRITICAL: Do not predict future data. All data must be based on historical trends up to ${currentDate}.
     
-    1. Keyword Data: Monthly search volume (PC/Mobile), competition level (High/Medium/Low), and 12-month seasonality trends for ${currentYear}.
-    2. Shopping Trends: Category name, top 8 representative products (name, brand, price in KRW, review count, purchase count, rating out of 5, delivery info like "Free Delivery" or "Rocket Delivery"), and price distribution.
-    3. Sentiment: Sentiment percentages (Positive/Neutral/Negative), top 5 keywords, and 5 sample blog/cafe post snippets from ${currentYear}.
+    1. Keyword Data: Monthly search volume (PC/Mobile), competition level (High/Medium/Low), and search volume trends for the LAST 12 MONTHS ending in ${now.getMonth() + 1}월 ${now.getFullYear()}.
+    2. Shopping Trends: Category name, top 8 representative products (name, brand, price in KRW, review count, purchase count, rating out of 5, delivery info), and price distribution as of ${currentDate}.
+    3. Sentiment: Sentiment percentages, top 5 keywords, and 5 sample blog/cafe post snippets from the period leading up to ${currentDate}.
     
     Return the data in the specified JSON format.
   `;
@@ -146,19 +147,21 @@ export async function fetchMarketData(keyword: string): Promise<MarketData> {
 
 export async function generateMarketReport(keyword: string, contextData: any): Promise<MarketReport> {
   const model = "gemini-3-flash-preview";
-  const currentYear = new Date().getFullYear();
+  const now = new Date();
+  const currentDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   
   const prompt = `
-    Analyze the market for the keyword: "${keyword}" for the year ${currentYear}.
+    Analyze the market for the keyword: "${keyword}" as of ${currentDate}.
     Based on the following data context: ${JSON.stringify(contextData)}
     
-    Provide a comprehensive market research report in Korean reflecting the ${currentYear} market status.
+    Provide a comprehensive market research report in Korean reflecting the market status UP TO ${currentDate}.
+    CRITICAL: Do not include future predictions or forecasts beyond ${currentDate}. Focus on the current and historical situation.
     The report should include:
     1. A professional title.
     2. A concise executive summary.
     3. A SWOT analysis (Strengths, Weaknesses, Opportunities, Threats).
     4. Target audience profiling.
-    5. Strategic recommendations.
+    5. Strategic recommendations based on current data.
   `;
 
   const response = await ai.models.generateContent({
