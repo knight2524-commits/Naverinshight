@@ -89,7 +89,7 @@ export default function MarketReportView({ keyword, marketData }: { keyword: str
             <div className="space-y-2">
               <Badge className="bg-[#03C75A] text-white border-none">AI Generated Report</Badge>
               <h2 className="text-3xl font-bold">{report?.title}</h2>
-              <p className="text-gray-500">분석 키워드: <span className="font-bold text-[#1A1A1A]">{keyword}</span> | 생성일: 2024.04.08</p>
+              <p className="text-gray-500">분석 키워드: <span className="font-bold text-[#1A1A1A]">{keyword}</span> | 생성일: {new Date().getFullYear()}.{String(new Date().getMonth() + 1).padStart(2, '0')}.{String(new Date().getDate()).padStart(2, '0')}</p>
             </div>
             <div className="flex gap-2">
               <Button variant="outline" className="rounded-lg gap-2">

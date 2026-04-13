@@ -31,16 +31,22 @@ export const MOCK_KEYWORD_DATA: Record<string, KeywordData> = {
 export const MOCK_SHOPPING_TRENDS: ShoppingTrend = {
   category: "스포츠/레저 > 캠핑",
   topProducts: [
-    { name: "경량 캠핑 의자", price: 35000, reviewCount: 1250, purchaseCount: 5000 },
-    { name: "접이식 캠핑 테이블", price: 58000, reviewCount: 850, purchaseCount: 3200 },
-    { name: "감성 캠핑 랜턴", price: 24000, reviewCount: 2100, purchaseCount: 8000 },
-    { name: "4인용 오토 텐트", price: 185000, reviewCount: 450, purchaseCount: 1200 },
+    { name: "경량 캠핑 의자", brand: "캠프마스터", price: 35000, reviewCount: 1250, purchaseCount: 5000, rating: 4.8, deliveryInfo: "무료배송" },
+    { name: "접이식 캠핑 테이블", brand: "네이처하이크", price: 58000, reviewCount: 850, purchaseCount: 3200, rating: 4.6, deliveryInfo: "로켓배송" },
+    { name: "감성 캠핑 랜턴", brand: "루미에르", price: 24000, reviewCount: 2100, purchaseCount: 8000, rating: 4.9, deliveryInfo: "무료배송" },
+    { name: "4인용 오토 텐트", brand: "코베아", price: 185000, reviewCount: 450, purchaseCount: 1200, rating: 4.5, deliveryInfo: "무료배송" },
   ],
   priceDistribution: [
     { range: "1~3만원", count: 45 },
     { range: "3~5만원", count: 30 },
     { range: "5~10만원", count: 15 },
     { range: "10만원 이상", count: 10 },
+  ],
+  marketShare: [
+    { name: "텐트", value: 40 },
+    { name: "의자", value: 30 },
+    { name: "테이블", value: 20 },
+    { name: "기타", value: 10 },
   ]
 };
 

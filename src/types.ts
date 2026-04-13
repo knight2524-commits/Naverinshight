@@ -22,13 +22,20 @@ export interface ShoppingTrend {
   category: string;
   topProducts: {
     name: string;
+    brand: string;
     price: number;
     reviewCount: number;
     purchaseCount: number;
+    rating: number;
+    deliveryInfo: string;
   }[];
   priceDistribution: {
     range: string;
     count: number;
+  }[];
+  marketShare: {
+    name: string;
+    value: number;
   }[];
 }
 

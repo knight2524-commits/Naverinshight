@@ -16,14 +16,15 @@ const ai = new GoogleGenAI({ apiKey: apiKey || "" });
 
 export async function fetchMarketData(keyword: string): Promise<MarketData> {
   const model = "gemini-3-flash-preview";
+  const currentYear = new Date().getFullYear();
   
   const prompt = `
-    Generate realistic market research data for the keyword: "${keyword}" in South Korea.
+    Generate realistic market research data for the keyword: "${keyword}" in South Korea for the year ${currentYear}.
     The data should be formatted for a dashboard.
     
-    1. Keyword Data: Monthly search volume (PC/Mobile), competition level (High/Medium/Low), and 12-month seasonality trends.
-    2. Shopping Trends: Category name, top 4 representative products (name, price in KRW, review count, purchase count), and price distribution.
-    3. Sentiment: Sentiment percentages (Positive/Neutral/Negative), top 5 keywords, and 2 sample blog/cafe post snippets.
+    1. Keyword Data: Monthly search volume (PC/Mobile), competition level (High/Medium/Low), and 12-month seasonality trends for ${currentYear}.
+    2. Shopping Trends: Category name, top 8 representative products (name, brand, price in KRW, review count, purchase count, rating out of 5, delivery info like "Free Delivery" or "Rocket Delivery"), and price distribution.
+    3. Sentiment: Sentiment percentages (Positive/Neutral/Negative), top 5 keywords, and 5 sample blog/cafe post snippets from ${currentYear}.
     
     Return the data in the specified JSON format.
   `;
@@ -75,11 +76,14 @@ export async function fetchMarketData(keyword: string): Promise<MarketData> {
                   type: Type.OBJECT,
                   properties: {
                     name: { type: Type.STRING },
+                    brand: { type: Type.STRING },
                     price: { type: Type.NUMBER },
                     reviewCount: { type: Type.NUMBER },
                     purchaseCount: { type: Type.NUMBER },
+                    rating: { type: Type.NUMBER },
+                    deliveryInfo: { type: Type.STRING },
                   },
-                  required: ["name", "price", "reviewCount", "purchaseCount"],
+                  required: ["name", "brand", "price", "reviewCount", "purchaseCount", "rating", "deliveryInfo"],
                 },
               },
               priceDistribution: {
@@ -93,8 +97,19 @@ export async function fetchMarketData(keyword: string): Promise<MarketData> {
                   required: ["range", "count"],
                 },
               },
+              marketShare: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    name: { type: Type.STRING },
+                    value: { type: Type.NUMBER },
+                  },
+                  required: ["name", "value"],
+                },
+              },
             },
-            required: ["category", "topProducts", "priceDistribution"],
+            required: ["category", "topProducts", "priceDistribution", "marketShare"],
           },
           sentiment: {
             type: Type.OBJECT,
@@ -131,12 +146,13 @@ export async function fetchMarketData(keyword: string): Promise<MarketData> {
 
 export async function generateMarketReport(keyword: string, contextData: any): Promise<MarketReport> {
   const model = "gemini-3-flash-preview";
+  const currentYear = new Date().getFullYear();
   
   const prompt = `
-    Analyze the market for the keyword: "${keyword}".
+    Analyze the market for the keyword: "${keyword}" for the year ${currentYear}.
     Based on the following data context: ${JSON.stringify(contextData)}
     
-    Provide a comprehensive market research report in Korean.
+    Provide a comprehensive market research report in Korean reflecting the ${currentYear} market status.
     The report should include:
     1. A professional title.
     2. A concise executive summary.
